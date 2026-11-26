@@ -49,15 +49,15 @@ room-compiler = { module = "androidx.room:room-compiler", version.ref ="room"}
 
 # Add in Lifecycle Libraries
 # 1. Allow compose to collect states safely
-lifecycleRuntimeCompose = {module= "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycleRuntimeCompose"}
+lifecycle-runtime-compose = {module= "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycleRuntimeCompose"}
 
 # 2. Providing Viewmodel scope for running corutines
-lifecycle-viewmodels-ktx = {module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycleRuntimeKtx"}
+lifecycle-viewmodel-ktx = {module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycleRuntimeKtx"}
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 
 # Add KSP plugin
-ksp = { id = "com.google.devtools.ksp", version.ref="agp"}
+ksp = { id = "com.google.devtools.ksp", version.ref="ksp"}
 

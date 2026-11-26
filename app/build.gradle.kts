@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -40,6 +41,23 @@ android {
 }
 
 dependencies {
+    // Add Room
+    // 1 Main database library
+    implementation(libs.room.runtime)
+
+    //2 room support for Kotlin
+    implementation(libs.room.ktx)
+
+    // 3 Generate room database code using ksp
+    ksp(libs.room.compiler)
+
+    // Add LIFECYCLE
+    implementation(libs.lifecycle.runtime.compose)
+
+    implementation(libs.lifecycle.viewmodel.ktx)
+
+
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
