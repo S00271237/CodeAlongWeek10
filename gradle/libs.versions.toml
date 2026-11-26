@@ -13,7 +13,7 @@ composeBom = "2026.02.01"
 room = "2.8.5"
 
 #KSP
-ksp="2.2.10-2.0.2"
+ksp="2.3.14"
 
 #Adding lifecycle Runtime Compose
 lifecycleRuntimeCompose = "2.11.0"
