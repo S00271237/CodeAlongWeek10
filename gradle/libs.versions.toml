@@ -9,6 +9,18 @@ activityCompose = "1.13.0"
 kotlin = "2.2.10"
 composeBom = "2026.02.01"
 
+#Room
+room = "2.8.5"
+
+#KSP
+ksp="2.2.10-2.0.2"
+
+#Adding lifecycle Runtime Compose
+lifecycleRuntimeCompose = "2.11.0"
+
+#Provides ViewModel corutine support
+lifecycleCiewModel = "2.11.0"
+
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -25,7 +37,27 @@ androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-
 androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
 
+# Adding Room libraries
+# 1. Room runtime
+room-runtime = { module = "androidx.room:room-runtime", version.ref = "room"}
+
+# 2. Room KTX
+room-ktx = {module = "androidx.room:room-ktx", version.ref="room"}
+
+# 3. Room Compiler
+room-compiler = { module = "androidx.room:room-compiler", version.ref ="room"}
+
+# Add in Lifecycle Libraries
+# 1. Allow compose to collect states safely
+lifecycleRuntimeCompose = {module= "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycleRuntimeCompose"}
+
+# 2. Providing Viewmodel scope for running corutines
+lifecycle-viewmodels-ktx = {module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycleRuntimeKtx"}
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+
+# Add KSP plugin
+ksp = { id = "com.google.devtools.ksp", version.ref="agp"}
 
