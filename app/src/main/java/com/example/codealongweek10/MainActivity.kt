@@ -13,13 +13,57 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.codealongweek10.ui.theme.CodeAlongWeek10Theme
 
+//Allow us to obtain viewModels
+import androidx.activity.viewModels
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.TopAppBar
+
+// Read StateFlow in Compose
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+
 class MainActivity : ComponentActivity() {
+    // Create VIEW MODEL
+    private val viewModel: NotesViewModel by   viewModels ()
+    @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             CodeAlongWeek10Theme {
 
+                val notes by viewModel.notes
+                    .collectAsStateWithLifecycle()
+                Scaffold(modifier = Modifier.fillMaxSize(),
+                    //Create a top app bar
+                    topBar = {
+                        TopAppBar(
+                            title = {
+                                Text("My Notes")
+                            }
+                        )
+                    }
+
+                    ) { innerPadding ->
+
+                    Box(
+                        modifier = Modifier.padding(innerPadding)
+                    ){
+
+
+                    NotesScreen(
+                        //Pass the latest Saved notes
+                        notes = notes,
+                        onSaveNote = { text ->
+                            viewModel.addNote(text)
+                        }
+                    )
+                    }
+
+                }
             }
         }
     }

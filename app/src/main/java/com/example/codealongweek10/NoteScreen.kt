@@ -86,27 +86,28 @@ fun NotesScreen(
             }
             Spacer(modifier = Modifier.height(24.dp))
 
-            Text(
-                text = "Saved Notes",
-                style = MaterialTheme.typography.titleMedium
+
+        }
+        Text(
+            text = "Saved Notes",
+            style = MaterialTheme.typography.titleMedium
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        LazyColumn() {
+            items(
+                items = notes,
+                key = {note -> note.id}
             )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            LazyColumn() {
-                items(
-                    items = notes,
-                    key = {note -> note.id}
-                )
-                {
+            {
                     note ->
-                    Text(
-                        text = note.text,
-                        modifier = Modifier.padding(
-                            vertical = 10.dp
-                        )
+                Text(
+                    text = note.text,
+                    modifier = Modifier.padding(
+                        vertical = 10.dp
                     )
-                }
+                )
             }
         }
     }
