@@ -4,6 +4,9 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
 
+// Flow is part of Kotlin Coroutines
+import kotlinx.coroutines.flow.Flow
+
 /*
 * DAO - Data Access Object
 *
@@ -20,5 +23,8 @@ interface NoteDao {
     suspend fun insert(note: Note)
 
     @Query("SELECT * FROM notes ORDER BY id DESC")
-    suspend fun getAllNotes() : List<Note>
+    //suspend fun getAllNotes() : List<Note>
+
+    fun getAllNotes(): Flow<List<Note>>
+
 }
