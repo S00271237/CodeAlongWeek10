@@ -2,24 +2,30 @@ package com.example.codealongweek10
 
 import android.widget.Button
 import android.widget.Space
+import androidx.collection.emptyLongSet
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Outline
@@ -38,7 +44,9 @@ fun NotesScreen(
     notes: List<Note>,
 
     // A callback that receives a String
-    onSaveNote: (String) -> Unit
+    onSaveNote: (String) -> Unit,
+    onUpdateNote: (Note) -> Unit,
+    onDeleteNote: (Note) -> Unit
 
 ){
 
@@ -47,6 +55,13 @@ fun NotesScreen(
     var noteText by rememberSaveable() {
         mutableStateOf("")
     }
+
+    // Store the ID of the note to be edited
+    var editingId by rememberSaveable() {
+        mutableStateOf<Int?>(null)
+    }
+
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -60,14 +75,19 @@ fun NotesScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         //Show Text Fields and Save button
-        Row {
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             OutlinedTextField(
                 value = noteText,
                 onValueChange = {
                     noteText = it
                 },
                 label = {
-                    Text("New Note")
+                    Text(
+                        if(editingId == null) "New Note"
+                    else "Edit Note"
+                    )
                 },
                 modifier = Modifier.weight(1f),
                 singleLine = true
@@ -77,17 +97,59 @@ fun NotesScreen(
             //Save Button
             Button(
                 onClick = {
-                    onSaveNote(noteText)
+                    // Check whether we are editing a note
+                    val id = editingId
+
+                    if (id == null){
+                        //Create
+                        // No Existing Note selected
+                        // Save a new note
+                        onSaveNote(noteText)
+                    }
+                    else{
+                        //Updating
+                        //Create a note using existing ID abd tge new text
+
+                        val updateNote = Note(
+                            id = id,
+                            text = noteText
+                        )
+
+                        //Pass the updated note to the viewModel
+                        onUpdateNote(updateNote)
+                    }
+                    // Clear text field after saving
                     noteText = ""
+                    // Return to creating new notes
+                    editingId = null
                 },
                 enabled = noteText.isNotBlank()
             ) {
-                Text("Save")
+                Text(
+                    if (editingId == null) "Save"
+                    else "Update"
+                )
             }
-            Spacer(modifier = Modifier.height(24.dp))
-
-
         }
+
+        //Step 2 Cancel editing
+        //Only Display this button when edditing Note
+        if (editingId != null){
+            TextButton(
+                onClick = {
+                    // Clear the text
+                    noteText = ""
+                    //Stop editing
+                    editingId = null
+                }
+            ) {
+                Text("Cancel Edit")
+
+            }
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
         Text(
             text = "Saved Notes",
             style = MaterialTheme.typography.titleMedium
@@ -100,14 +162,44 @@ fun NotesScreen(
                 items = notes,
                 key = {note -> note.id}
             )
-            {
-                    note ->
-                Text(
-                    text = note.text,
-                    modifier = Modifier.padding(
-                        vertical = 10.dp
+            { note ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = note.text,
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(vertical = 10.dp)
                     )
-                )
+                    TextButton(
+                        onClick = {
+                            editingId = note.id
+
+                            noteText = note.text
+                        }
+                    ) {
+                        Text("Edit")
+                    }
+                    //Delete Button
+                    TextButton(
+                        onClick = {
+                            onDeleteNote(note)
+
+                            // if editing cancel it
+                            if(editingId == note.id){
+                                editingId = null
+                                noteText = ""
+                            }
+                        }
+                    ) {
+
+                        Text("Delete")
+                    }
+                }
+
+                HorizontalDivider()
             }
         }
     }

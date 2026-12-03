@@ -51,4 +51,33 @@ class NotesViewModel(
         }
     }
 
+    fun updateNote(note: Note){
+
+        //Remove spaces from the edited text
+        val cleanText = note.text.trim()
+
+        //Dont allow empty notes
+        if (cleanText.isEmpty()) return
+
+        //Start a coroutinne associated with the viewModel
+        viewModelScope.launch {
+            // Create a copy of the note with cleaned text
+
+            // The Original id stays the same
+            val updateNote = note.copy(text = cleanText)
+
+            //Call the DAO to update the existing note
+            noteDao.update(updateNote)
+        }
+    }
+
+    fun deleteNote(note: Note){
+
+        // Start a coroutine assiciated with the viewModel
+        viewModelScope.launch {
+            // Call the DAO to delete the note
+            noteDao.delete(note)
+        }
+    }
+
 }

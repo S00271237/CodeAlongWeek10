@@ -4,6 +4,10 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
 
+//Add new imports
+import androidx.room.Delete
+import androidx.room.Update
+
 // Flow is part of Kotlin Coroutines
 import kotlinx.coroutines.flow.Flow
 
@@ -26,5 +30,11 @@ interface NoteDao {
     //suspend fun getAllNotes() : List<Note>
 
     fun getAllNotes(): Flow<List<Note>>
+
+    @Update
+    suspend fun update(note: Note)
+
+    @Delete
+    suspend fun delete(note: Note)
 
 }
